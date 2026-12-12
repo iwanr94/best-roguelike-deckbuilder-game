@@ -1,0 +1,81 @@
+/* Non-combat screens: title over the map, the full branching map, rewards,
+   rest/shop choices, treasure, and the end-of-run summary. */
+
+.screen-title { font-size: 38px; color: #ffd76a; text-align: center; margin: 8px 0 6px;
+  text-shadow: 0 3px 16px rgba(0,0,0,.7); }
+.tagline { font-size: 17.5px; line-height: 1.45; color: #e8d5ae; max-width: 640px; text-align: center; }
+
+/* ---- title ---- */
+.title-screen { justify-content: flex-start; padding-top: 10px; }
+.title-hero { position: absolute; left: 74px; top: 34px; }
+.title-hero .portrait { height: 300px; animation: hero-bob 2.8s ease-in-out infinite; }
+.title-main { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-left: 210px; }
+.game-title { font-size: 62px; line-height: .98; text-align: center; color: #ffd76a;
+  text-shadow: 0 0 34px rgba(255,140,50,.5), 0 5px 0 #7a3b10, 0 9px 26px rgba(0,0,0,.8); }
+.howto { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 26px;
+  font-size: 15px; line-height: 1.38; color: #e8d5ae; max-width: 760px; }
+.title-map { margin-top: 8px; text-align: center; transform: scale(.68); transform-origin: top center; height: 244px; }
+.title-map h3 { color: #d9a441; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; margin-bottom: 2px; }
+
+/* ---- full map ---- */
+.fullmap { position: relative; margin: 6px auto 2px; flex: none; }
+.mapedges { position: absolute; inset: 0; }
+.mapedge { stroke: #6b4c26; stroke-width: 3; stroke-dasharray: 7 6; opacity: .75; }
+.mapedge-taken { stroke: #d97b2e; stroke-dasharray: none; opacity: 1; }
+.mapnode {
+  position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 25px; background: #33241a; border: 3px solid #6b4c26; color: #e8d5ae;
+}
+.mapnode-label { font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.mapnode.node-boss { width: 84px; height: 84px; margin: -42px 0 0 -42px; font-size: 38px; background: #4a2410; }
+.mapnode-visited { opacity: .45; }
+.mapnode-current { background: #d97b2e; border-color: #ffd76a; color: #fff; opacity: 1;
+  box-shadow: 0 0 20px rgba(255,150,50,.85); }
+.mapnode-reachable { cursor: pointer; animation: pulse-node 1s ease-in-out infinite alternate; }
+.mapnode-reachable:hover { transform: scale(1.14); background: #5a3c20; }
+.maplegend { display: flex; gap: 20px; justify-content: center; font-size: 14px; font-weight: 650; margin-top: 4px; }
+.map-screen .fullmap { margin-top: 16px; }
+.map-screen { justify-content: center; gap: 8px; }
+
+/* ---- reward / shop ---- */
+.reward-screen, .shop-screen, .rest-screen, .treasure-screen { justify-content: center; gap: 13px; }
+.reward-gold { font-size: 20px; color: #ffd76a; }
+.reward-relic { font-size: 17px; background: rgba(90,60,10,.4); border: 2px solid #d9a441;
+  border-radius: 12px; padding: 10px 20px; }
+.reward-choices { display: flex; gap: 30px; justify-content: center; margin: 6px 0 4px; }
+.reward-choices .card { width: 196px; height: 274px; font-size: 18px; }
+.shop-screen .reward-choices .card { width: 176px; height: 248px; font-size: 16px; }
+
+/* ---- choice cards (rest / shop services) ---- */
+.choice-row { display: flex; gap: 30px; justify-content: center; margin-top: 8px; }
+.choice-card {
+  width: 238px; padding: 26px 20px 22px; border-radius: 17px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 16.5px; line-height: 1.4;
+  background: linear-gradient(170deg, #3a2a1a, #261b11); border: 2.5px solid #6b4c26; color: #f3e6cf;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.choice-card:hover:not(:disabled) { transform: translateY(-6px); border-color: #ffd76a;
+  box-shadow: 0 16px 32px rgba(0,0,0,.55); }
+.choice-card:disabled { opacity: .45; }
+.choice-card b { font-family: Georgia, serif; font-size: 24px; color: #ffd76a; }
+.choice-icon { font-size: 52px; line-height: 1; color: #ffb347; text-shadow: 0 4px 16px rgba(255,140,50,.5); }
+.small-choice { width: 210px; padding: 16px 14px 14px; }
+.small-choice .choice-icon { font-size: 36px; }
+.small-choice b { font-size: 19px; }
+.rest-screen .hpbar { width: 380px; margin-top: 10px; }
+
+/* ---- treasure / end ---- */
+.treasure-chest { font-size: 120px; line-height: 1.1; color: #7ab5c9;
+  text-shadow: 0 0 44px rgba(122,181,201,.65); animation: hero-bob 2.4s ease-in-out infinite; }
+.treasure-screen p { font-size: 19px; max-width: 620px; text-align: center; line-height: 1.5; }
+.end-screen { justify-content: flex-start; gap: 7px; padding-top: 4px; }
+.victory-title { color: #ffe9a8; font-size: 40px; }
+.defeat-title { color: #c9a7eb; font-size: 40px; }
+.stats-grid { display: flex; gap: 16px; justify-content: center; }
+.stats-grid div { width: 148px; padding: 10px 6px 8px; text-align: center; border-radius: 13px;
+  background: rgba(36,26,17,.9); border: 2px solid #6b4c26; display: flex; flex-direction: column; gap: 2px; }
+.stats-grid b { font-size: 25px; color: #ffd76a; font-family: Georgia, serif; }
+.stats-grid span { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: #c9b48c; text-transform: uppercase; }
+.end-deck { margin: 2px 0; gap: 10px; max-width: 1160px; }
+.end-deck .card { width: 96px; height: 130px; font-size: 9px; }
